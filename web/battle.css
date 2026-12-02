@@ -1,0 +1,61 @@
+* { box-sizing: border-box; }
+:root { --paper: #f1ead5; --brass: #e1c781; --muted: #bcbcae; --red: #dd765a; --ink: #131f23; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body { background:#091116; color:var(--paper); font-family:"Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif; }
+button { font:inherit; color:inherit; cursor:pointer; }
+button:focus-visible { outline:3px solid var(--paper); outline-offset:4px; }
+[hidden] { display:none !important; }
+#stage { width:1280px; height:960px; transform-origin:0 0; position:absolute; overflow:hidden; background:#192629; isolation:isolate; user-select:none; }
+#map { width:100%; height:100%; display:block; position:absolute; inset:0; touch-action:manipulation; }
+.topline { position:absolute; top:25px; left:38px; right:38px; height:53px; display:flex; align-items:flex-start; justify-content:space-between; border-bottom:1px solid #9d9b7847; }
+.game-title,.turn { display:flex; align-items:center; height:34px; gap:14px; }
+.game-title { font-size:21px; color:#d3d3c4; letter-spacing:.07em; }
+.game-title strong { font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif; font-size:30px; line-height:1; font-weight:700; color:var(--paper); letter-spacing:.12em; }
+.stamp { font-family:"Noto Serif CJK SC",SimSun,serif; width:34px; height:34px; display:grid; place-items:center; color:#f5e9d3; font-size:24px; background:#a24f39; box-shadow:inset 0 0 0 2px #c8815c,inset 0 0 0 4px #a24f39; text-align:center; font-style:normal; line-height:1; transform:rotate(-2deg); }
+.slash { width:1px; height:20px; background:#b9b59b65; margin:0 4px; transform:rotate(21deg); }
+.middle-dot { padding:0 7px; }
+.turn { gap:12px; font-size:21px; letter-spacing:.10em; color:#bfbfad; }
+.turn b,.turn-max { font-family:Georgia,"Times New Roman",serif; font-variant-numeric:tabular-nums; letter-spacing:.03em; }
+.turn b { font-size:36px; color:var(--paper); }
+.turn-max { font-size:23px; align-self:center; }
+.hour { width:14px; height:14px; display:inline-block; border:2px solid #b7a775; transform:rotate(45deg); }
+.mission { position:absolute; left:40px; top:100px; pointer-events:none; }
+.mission small,.eyebrow { display:flex; align-items:center; gap:10px; color:var(--brass); font-size:20px; letter-spacing:.16em; }
+.mission small i { width:29px; height:3px; background:var(--brass); }
+.mission h1,.unit-panel h2 { font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif; line-height:1.15; margin:8px 0; color:var(--paper); }
+.mission h1 { font-size:56px; font-weight:800; letter-spacing:.075em; }
+.mission p { color:#d1d1c3; font-size:23px; margin:8px 0 0; letter-spacing:.065em; }
+.durability { display:flex; align-items:center; gap:12px; position:absolute; right:39px; top:102px; pointer-events:none; }
+.gate-icon { width:45px; height:45px; border:1px solid #a79a6a80; padding:3px; color:#d0c598; }
+.gate-icon svg { width:100%; height:100%; }
+.durability-caption { color:#d0cebd; font-size:21px; line-height:1.1; letter-spacing:.08em; }
+#durability-bars { display:flex; gap:4px; margin-top:8px; }
+#durability-bars i { height:7px; flex:1; background:#ccba82; }
+#durability-bars i.lost { background:#5f6259; }
+.unit-panel { display:flex; align-items:center; position:absolute; left:40px; bottom:90px; gap:18px; max-width:480px; pointer-events:none; }
+.unit-portrait { overflow:hidden; position:relative; width:94px; height:101px; border:1px solid #b8ab7980; background:linear-gradient(137deg,#40483c,#252f2c 68%,#1b2728); }
+.unit-portrait::after { content:""; border-top:3px solid var(--brass); border-left:3px solid var(--brass); position:absolute; width:14px; height:14px; top:-1px; left:-1px; }
+.unit-portrait img { position:absolute; left:50%; top:5px; transform:translateX(-50%); width:118%; height:155%; object-fit:contain; object-position:top; }
+.unit-details h2 { margin:5px 0; font-size:34px; letter-spacing:.08em; }
+.eyebrow { font-size:18px; line-height:1; color:#b5ccc0; }
+.eyebrow i { height:8px; width:8px; background:#86b3a6; transform:rotate(45deg); }
+.unit-details p { font-size:20px; color:#d3d0bc; margin:0; letter-spacing:.055em; }
+.unit-details p span { color:#a99c73; }
+.command-panel { position:absolute; right:39px; bottom:90px; max-width:615px; display:flex; flex-direction:column; align-items:flex-end; gap:12px; }
+.command-tip { font-size:22px; line-height:1.4; letter-spacing:.03em; color:#e2e1d0; text-align:right; text-shadow:0 1px 3px #142125; }
+.commands { display:flex; align-items:center; gap:14px; }
+.commands button { background:#29383a; border:1px solid #a9a58485; min-height:52px; padding:6px 15px; display:inline-flex; align-items:center; justify-content:center; gap:11px; font-size:22px; font-weight:500; letter-spacing:.045em; }
+.commands #ok { color:#28271d; background:linear-gradient(115deg,#d8ca91,#d5b778); border-color:#f0d795; min-width:183px; }
+.commands #ok:hover { filter:brightness(1.08); }
+.commands .aux { color:#d9d6c2; font-size:19px; min-height:45px; }
+kbd { display:inline-grid; place-items:center; width:26px; height:26px; border:1.7px solid currentColor; border-radius:50%; font:600 16px Arial,sans-serif; line-height:1; }
+#ok kbd { background:#33362b; color:#f0dfa9; border-color:#33362b; }
+footer { position:absolute; bottom:0; left:38px; right:38px; height:60px; border-top:1px solid #bab38b45; display:flex; align-items:center; justify-content:space-between; color:#c7c8b8; font-size:19px; letter-spacing:.05em; }
+.terrain-key,.navigation,.navigation span,.navigation button { display:flex; align-items:center; gap:11px; }
+.terrain-key i { width:21px; height:12px; transform:skew(-26deg); }
+.key-gold { background:#c8ad6970; border:2px solid #cfba7b; }
+.key-red { background:repeating-linear-gradient(-53deg,#ca7964 0 2px,#753f3400 2px 5px); border:1px solid #d28a73; margin-left:20px; }
+.navigation { gap:28px; }
+.navigation button { padding:5px; color:inherit; border:0; background:none; }
+.navigation kbd { width:27px; height:21px; border-radius:4px; font-size:14px; }
+.dpad { width:22px; height:22px; display:inline-block; background:#aeb6a8; clip-path:polygon(31% 0,69% 0,69% 31%,100% 31%,100% 69%,69% 69%,69% 100%,31% 100%,31% 69%,0 69%,0 31%,31% 31%); }

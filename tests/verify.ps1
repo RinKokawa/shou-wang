@@ -10,7 +10,7 @@ try {
     Copy-Item "$PSScriptRoot\watergate.lua" "$stage\main.lua"
     Copy-Item "$root\assets" $stage -Recurse
     Copy-Item "$PSScriptRoot\reference" $stage -Recurse
-    & lovec.exe $stage $StartWith
+    & lovec.exe $stage $StartWith --watergate
     $status = $LASTEXITCODE
     if ($CaptureDir) {
         $null = New-Item -ItemType Directory -Path $CaptureDir -Force

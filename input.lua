@@ -11,8 +11,22 @@ local pad = {
     dpup = "up", dpdown = "down", dpleft = "left", dpright = "right",
     a = "confirm", b = "cancel",
 }
-local hat = { u = "up", d = "down", l = "left", r = "right" }
-local buttons = { "confirm", "cancel" }
+local hat = { u = "dpup", d = "dpdown", l = "dpleft", r = "dpright" }
+local buttons = { [1] = "a", [2] = "b", [4] = "y", [6] = "rightshoulder", [8] = "start" }
+
+-- Controllers without an SDL mapping report raw hat directions and button indices.
+function input.bindUnmapped()
+    function love.joystickhat(joy, index, direction)
+        local button = hat[direction]
+        if index == 1 and button and not joy:isGamepad() then
+            love.gamepadpressed(joy, button)
+        end
+    end
+    function love.joystickpressed(joy, index)
+        local button = buttons[index]
+        if button and not joy:isGamepad() then love.gamepadpressed(joy, button) end
+    end
+end
 
 function input.bind(dispatch, hudActionAt)
     function love.keypressed(key, _, isrepeat)
@@ -21,13 +35,7 @@ function input.bind(dispatch, hudActionAt)
     function love.gamepadpressed(_, button)
         dispatch(pad[button])
     end
-    -- A generic, unmapped joystick may only supply a POV hat and button numbers.
-    function love.joystickhat(joy, index, direction)
-        if not joy:isGamepad() and index == 1 then dispatch(hat[direction]) end
-    end
-    function love.joystickpressed(joy, button)
-        if not joy:isGamepad() then dispatch(buttons[button]) end
-    end
+    input.bindUnmapped()
 
     local function point(sx, sy)
         local wx, wy = view:screenToWorld(sx, sy)
