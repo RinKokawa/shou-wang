@@ -1,0 +1,12 @@
+# Local source packs; the runtime art and test fixtures are tracked separately.
+/参考/
+
+# Desktop verification output and release packages.
+/captures/
+/watchpost.zip
+*.love
+
+# OS metadata.
+.DS_Store
+Thumbs.db
+Desktop.ini
