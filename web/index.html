@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17232a">
+  <title>守·望 | 永昌堡 · 城门外</title>
+  <link rel="stylesheet" href="battle.css">
+</head>
+<body>
+<main id="stage" aria-label="守·望，永昌堡，第一关城门外">
+  <canvas id="map" width="1280" height="960" aria-label="八乘八城防棋盘，方向键选格，回车确认"></canvas>
+  <header class="topline">
+    <div class="game-title"><i class="stamp" aria-hidden="true">守</i><strong>永昌堡</strong><span class="slash"></span><span>第一关<span class="middle-dot">·</span>城门外</span></div>
+    <div class="turn"><i class="hour" aria-hidden="true"></i><span>回合</span><b id="turn">01</b><span class="turn-max">/ 03</span></div>
+  </header>
+  <section class="mission">
+    <small><i></i><span id="phase">部署阶段</span></small>
+    <h1>守住城门</h1>
+    <p id="objective">撑过三回合</p>
+  </section>
+  <aside class="durability">
+    <span class="gate-icon" aria-hidden="true">
+      <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15h28L24 9l-2-4h-8l-2 4zM8 16v15h20V16M5 31h26M14 30v-7c0-5 8-5 8 0v7"/><path d="M10 18h16M13 10h10"/></svg>
+    </span>
+    <div><div class="durability-caption">城门耐久</div><div id="durability-bars"></div></div>
+  </aside>
+  <section class="unit-panel">
+    <div class="unit-portrait"><img id="portrait" alt="" draggable="false"></div>
+    <div class="unit-details"><div class="eyebrow"><i></i><span id="role">待部署</span></div><h2 id="name">藤牌手</h2><p id="skill">盾推<span> · </span>击退一格</p></div>
+  </section>
+  <section class="command-panel">
+    <div class="command-tip" id="hint" aria-live="polite"></div>
+    <div class="commands">
+      <button id="end" class="aux" hidden><kbd>Y</kbd>结束回合</button>
+      <button id="back" class="aux" hidden><kbd>B</kbd>返回</button>
+      <button id="ok"><kbd>A</kbd><span id="ok-label">确认部署</span></button>
+    </div>
+  </section>
+  <footer>
+    <div class="terrain-key"><i class="key-gold"></i><span id="key-gold">可部署</span><i class="key-red"></i><span>敌方攻击</span></div>
+    <div class="navigation"><button id="cycle" title="Tab / 手柄右肩键"><kbd>R</kbd>切换</button><span><i class="dpad"></i>选格</span></div>
+  </footer>
+</main>
+<script src="rules.js"></script><script src="battle.js"></script>
+</body></html>

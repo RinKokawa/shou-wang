@@ -1,57 +1,49 @@
-local view = require("viewport")
-local scene = require("scene")
-local input = require("input")
-local hud = require("hud")
-local Title = require("title")
-local menu
-local debugOn = false
-local previews = { preview43 = 768, preview32 = 864 }
+local scene
 
-local function resize()
-    if view:resize(love.graphics.getDimensions()) and not menu then hud.resize() end
-end
-
-local function enterWatergate()
-    scene.load()
-    hud.load()
-    if view.canvas then hud.resize() end
-    menu = nil
-end
-
-local function dispatch(action, ...)
-    if not action then return end
-    if previews[action] then
-        if love.system.getOS() ~= "Android" then
-            love.window.updateMode(previews[action], 576, { fullscreen = false })
-            resize()
-        end
-    elseif menu then
-        menu:act(action, ...)
-    elseif action == "debug" then
-        debugOn = not debugOn
-    else
-        scene:act(action, ...)
-    end
-end
-
-function love.load()
-    love.graphics.setDefaultFilter("nearest", "nearest")
-    menu = Title.new(enterWatergate)
-    resize()
-    input.bind(dispatch, function(x, y)
-        if not menu then return hud.actionAt(scene, x, y) end
+local function openTitle()
+    scene = require("painted_title").new(function()
+        scene = require("battle").new(openTitle)
     end)
 end
 
-love.resize = resize
+function love.load(args)
+    for _, flag in ipairs(args or {}) do
+        if flag == "--watergate" then
+            scene = require("watergate").new()
+            return
+        end
+    end
 
-function love.update(dt)
-    if menu then menu:update(dt) else scene.update(dt) end
+    openTitle()
+    require("input").bindUnmapped()
 end
 
 function love.draw()
-    if not view.canvas then return end
-    if menu then menu:draw(); return end
-    view:drawWorld(scene.draw)
-    hud.draw(scene, debugOn)
+    scene:draw()
+end
+
+function love.update(dt)
+    scene:update(dt)
+end
+
+function love.keypressed(key, scancode, repeated)
+    if key == "f1" or key == "f2" then
+        if not repeated and love.system.getOS() ~= "Android" then
+            love.window.updateMode(key == "f1" and 768 or 864, 576, {fullscreen = false})
+        end
+    else
+        scene:keypressed(key, scancode, repeated)
+    end
+end
+
+function love.gamepadpressed(joy, button)
+    scene:gamepadpressed(joy, button)
+end
+
+function love.mousepressed(x, y, button, isTouch)
+    scene:mousepressed(x, y, button, isTouch)
+end
+
+function love.touchpressed(id, x, y)
+    scene:touchpressed(id, x, y)
 end
