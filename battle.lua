@@ -5,7 +5,7 @@ Battle.__index = Battle
 local W,H,TW,TH = 1280,960,143,71.5
 local ox,oy = 643,204
 local g=love.graphics
-local art={"ground","paving","paving-worn","water","wall","gate","house","willow","shield","bow","raider"}
+local art={"ground","ground-grass","ground-tracks","paving","paving-worn","water","wall","gate","house","willow","shield","bow","raider"}
 local marks={"deployment","selected","threat-target","threat-arrow-ne","threat-arrow-nw","threat-arrow-se","threat-arrow-sw"}
 local propSize={wall={110,72,15},gate={180,146,18},house={112,108,12},willow={101,110,9}}
 local roles={shield="藤牌手",bow="弓手",raider="袭营者"}
@@ -101,17 +101,26 @@ function Battle:marker(key,x,y,z)
     z=z or 1
     self:blit(key,x-TW*z/2,y-TH*z/2,TW*z,TH*z)
 end
+-- Rows 3–6 of the gate approach, indexed by zero-based board coordinates.
+local earthRows = {".g......", "g.t.t.tg", ".gt.t...", "..g..g.."}
+local earthTiles = {g = "ground-grass", t = "ground-tracks"}
 function Battle:tile(c)
     local k=rules.terrainAt(c.x,c.y)
     local x,y=c.px,c.py
-    if k == "paving" then
-        local worn = (c.x + 3 * c.y) % 7 == 0 or (c.x == 6 and c.y == 2)
-        local tile = worn and "paving-worn" or "paving"
-        diamond("fill", x, y, TW + .7, TH + .35, "677269")
+    if k ~= "water" then
+        local tile = k
+        if k == "paving" and ((c.x + 3*c.y) % 7 == 0 or (c.x == 6 and c.y == 2)) then
+            tile = "paving-worn"
+        elseif k == "ground" then
+            local row = earthRows[c.y - 2] or ""
+            tile = earthTiles[row:sub(c.x + 1, c.x + 1)] or k
+        end
+        diamond("fill", x, y, TW + .7, TH + .35, k == "paving" and "677269" or "8e8270")
         self:blit(tile, x - TW/2 - .35, y - TH/2 - .175, TW + .7, TH + .35)
+        if k == "ground" then diamond("line", x, y, TW, TH, "413428", .40, 1.4) end
         return
     end
-    diamond("fill",x,y,TW+1,TH+1,k=="water" and "3c6a60" or "81845d")
+    diamond("fill",x,y,TW+1,TH+1,"3c6a60")
     self:blit(k,x-TW/2-.5,y-TH/2-.25,TW+1,TH+.5,(c.x*3+c.y*7)%5==0)
     local tint=(c.x*41+c.y*53)%11
     diamond("fill",x,y,TW,TH,tint>7 and "f7cd76" or "152c2c",tint>7 and .075 or .025+.006*tint)

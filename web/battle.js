@@ -8,7 +8,7 @@
   const W = 1280, H = 960, tileW = 143, tileH = 71.5;
   const origin = {x: 643, y: 204};
   const steps = ['ne','nw','se','sw'];
-  const artNames = ['ground','paving','paving-worn','water','wall','gate','house','willow','shield','bow','raider'];
+  const artNames = ['ground','ground-grass','ground-tracks','paving','paving-worn','water','wall','gate','house','willow','shield','bow','raider'];
   const markNames = ['deployment','selected','threat-target',...steps.map(s=>'threat-arrow-'+s)];
   const cache = {};
   const file = key => '../assets/battle/' + (artNames.includes(key) ? 'art/' : 'markers/') + key + '.png';
@@ -108,19 +108,24 @@
       line(left[0],left[1]+depth-2,right[0],right[1]+depth-2,'rgba(8,21,22,.56)',4);
     }
   }
+  // Rows 3–6 of the gate approach. Unmarked soil lets the deployment overlay read clearly.
+  const earthRows = ['.g......', 'g.t.t.tg', '.gt.t...', '..g..g..'];
+  const earthTiles = {g: 'ground-grass', t: 'ground-tracks'};
   function tileGround({x,y,p}) {
     const kind=R.terrainAt(x,y);
-    if (kind === 'paving') {
-      const worn = (x + 3*y) % 7 === 0 || (x === 6 && y === 2);
+    if (kind !== 'water') {
+      let tile = kind;
+      if (kind === 'paving' && ((x + 3*y) % 7 === 0 || (x === 6 && y === 2))) tile = 'paving-worn';
+      if (kind === 'ground') tile = earthTiles[earthRows[y - 3]?.[x]] || kind;
       ctx.save();
-      diamond(p,tileW+.7,tileH+.35,'#677269');
+      diamond(p,tileW+.7,tileH+.35,kind === 'paving' ? '#677269' : '#8e8270');
       ctx.clip();
-      imageAt(worn ? 'paving-worn' : 'paving',p.x-tileW/2-.35,p.y-tileH/2-.175,tileW+.7,tileH+.35);
+      imageAt(tile,p.x-tileW/2-.35,p.y-tileH/2-.175,tileW+.7,tileH+.35);
       ctx.restore();
+      if (kind === 'ground') diamond(p,tileW,tileH,null,'rgba(65,52,40,.40)',1.4);
       return;
     }
-    const colors={water:'#3c6a60',ground:'#81845d'};
-    diamond(p,tileW+1,tileH+1,colors[kind]);
+    diamond(p,tileW+1,tileH+1,'#3c6a60');
     ctx.save();
     if((x*3+y*7)%5===0) {
       ctx.translate(p.x,0);ctx.scale(-1,1);imageAt(kind,-tileW/2-0.5,p.y-tileH/2-.25,tileW+1,tileH+.5);
