@@ -30,10 +30,10 @@ LÖVE 和浏览器共用 [assets/battle/art/](assets/battle/art/)。地块顶面
 | 地面 | 运行时 PNG | 用途 |
 | --- | --- | --- |
 | 城门青石路 | `paving.png`、`paving-worn.png` | 普通石路与带裂纹的变体固定朝向混铺 |
-| 城外夯土地 | `ground.png` | 当前使用首版泥地。下一组夯土地的主地块放在这里 |
+| 城外夯土地 | `ground.png`、`ground-tracks.png`、`ground-grass.png` | 素土铺底，青石路旁留踩踏压痕，空地外沿零星布置疏草 |
 | 河面 | `water.png` | 水域地格 |
 
-两款青石路的透明原图保存在 [artwork/terrain/](artwork/terrain/)，保留了侧壁。运行时切图使用其上方 128×64 顶面。城门、墙、民居、树和角色各有独立 PNG。选框、部署范围和四向威胁箭头在 [assets/battle/markers/](assets/battle/markers/)。
+青石路和夯土地的透明原图保存在 [artwork/terrain/](artwork/terrain/)，保留了侧壁。运行时使用 128×64 的菱形顶面。素土取自疏草原图中央的裸土区域。城门、墙、民居、树和角色各有独立 PNG。选框、部署范围和四向威胁箭头在 [assets/battle/markers/](assets/battle/markers/)。
 
 ## 打包与验证
 
