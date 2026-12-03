@@ -8,7 +8,7 @@
   const W = 1280, H = 960, tileW = 143, tileH = 71.5;
   const origin = {x: 643, y: 204};
   const steps = ['ne','nw','se','sw'];
-  const artNames = ['ground','ground-grass','ground-tracks','paving','paving-worn','water','wall','gate','house','willow','shield','bow','raider'];
+  const artNames = ['ground','ground-grass','ground-tracks','paving','paving-worn','water','water-shallow','wall','gate','house','willow','shield','bow','raider'];
   const markNames = ['deployment','selected','threat-target',...steps.map(s=>'threat-arrow-'+s)];
   const cache = {};
   const file = key => '../assets/battle/' + (artNames.includes(key) ? 'art/' : 'markers/') + key + '.png';
@@ -98,42 +98,35 @@
       const left=[p.x+sign*tileW/2,p.y],right=[p.x,p.y+tileH/2];
       const bottomR=[right[0],right[1]+depth],bottomL=[left[0],left[1]+depth];
       const colors=isWater ? ['#334e49','#243e3d'] : ['#625b40','#4e4c38'];
-      polygon([left,right,bottomR,bottomL],colors[sign===1?0:1],'#273530',1.5);
+      polygon([left,right,bottomR,bottomL],colors[sign===1?0:1],isWater ? null : '#273530',1.5);
+      line(left[0],left[1]+depth-2,right[0],right[1]+depth-2,'rgba(8,21,22,.56)',4);
+      if(isWater) continue;
       for(let j=0;j<12;j++){
         const r=(x*17+y*3+j*131)%179 / 179;
         const h=(x*19+y*81+j*113)%213 / 213;
         const sx=left[0]+(right[0]-left[0])*r,sy=left[1]+(right[1]-left[1])*r+3+h*18;
         line(sx,sy,sx-sign*(2+j%8),sy+(2+j%8)/2,'rgba(212,193,141,.12)',1);
       }
-      line(left[0],left[1]+depth-2,right[0],right[1]+depth-2,'rgba(8,21,22,.56)',4);
     }
   }
   // Rows 3–6 of the gate approach. Unmarked soil lets the deployment overlay read clearly.
   const earthRows = ['.g......', 'g.t.t.tg', '.gt.t...', '..g..g..'];
   const earthTiles = {g: 'ground-grass', t: 'ground-tracks'};
+  const terrainFill = {paving: '#677269', ground: '#8e8270', water: '#3e5957'};
+  const waveOpacity = [.55, .15, .88, .43, .12, .63, .95, .30];
   function tileGround({x,y,p}) {
-    const kind=R.terrainAt(x,y);
-    if (kind !== 'water') {
-      let tile = kind;
-      if (kind === 'paving' && ((x + 3*y) % 7 === 0 || (x === 6 && y === 2))) tile = 'paving-worn';
-      if (kind === 'ground') tile = earthTiles[earthRows[y - 3]?.[x]] || kind;
-      ctx.save();
-      diamond(p,tileW+.7,tileH+.35,kind === 'paving' ? '#677269' : '#8e8270');
-      ctx.clip();
-      imageAt(tile,p.x-tileW/2-.35,p.y-tileH/2-.175,tileW+.7,tileH+.35);
-      ctx.restore();
-      if (kind === 'ground') diamond(p,tileW,tileH,null,'rgba(65,52,40,.40)',1.4);
-      return;
-    }
-    diamond(p,tileW+1,tileH+1,'#3c6a60');
+    const kind = R.terrainAt(x,y);
+    let tile = kind;
+    if (kind === 'paving' && ((x + 3*y) % 7 === 0 || (x === 6 && y === 2))) tile = 'paving-worn';
+    if (kind === 'ground') tile = earthTiles[earthRows[y - 3]?.[x]] || kind;
+    if (kind === 'water' && y === 6) tile = 'water-shallow';
     ctx.save();
-    if((x*3+y*7)%5===0) {
-      ctx.translate(p.x,0);ctx.scale(-1,1);imageAt(kind,-tileW/2-0.5,p.y-tileH/2-.25,tileW+1,tileH+.5);
-    } else imageAt(kind,p.x-tileW/2-.5,p.y-tileH/2-.25,tileW+1,tileH+.5);
+    diamond(p,tileW+.7,tileH+.35,terrainFill[kind]);
+    ctx.clip();
+    if (tile === 'water') ctx.globalAlpha = waveOpacity[x];
+    imageAt(tile,p.x-tileW/2-.35,p.y-tileH/2-.175,tileW+.7,tileH+.35);
     ctx.restore();
-    const tint=(x*41+y*53)%11;
-    diamond(p,tileW,tileH,tint>7?'rgba(247,205,118,.075)':'rgba(21,44,44,'+(.025+.006*tint)+')','rgba(46,48,35,.64)',1.45);
-    line(p.x-tileW/2+.8,p.y+.2,p.x,p.y-tileH/2+.5,'rgba(235,221,163,.22)',1);
+    if (kind === 'ground') diamond(p,tileW,tileH,null,'rgba(65,52,40,.40)',1.4);
   }
   function marker(name,p,scale=1) {
     const w=tileW*scale,h=tileH*scale;

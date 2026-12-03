@@ -5,7 +5,7 @@ Battle.__index = Battle
 local W,H,TW,TH = 1280,960,143,71.5
 local ox,oy = 643,204
 local g=love.graphics
-local art={"ground","ground-grass","ground-tracks","paving","paving-worn","water","wall","gate","house","willow","shield","bow","raider"}
+local art={"ground","ground-grass","ground-tracks","paving","paving-worn","water","water-shallow","wall","gate","house","willow","shield","bow","raider"}
 local marks={"deployment","selected","threat-target","threat-arrow-ne","threat-arrow-nw","threat-arrow-se","threat-arrow-sw"}
 local propSize={wall={110,72,15},gate={180,146,18},house={112,108,12},willow={101,110,9}}
 local roles={shield="藤牌手",bow="弓手",raider="袭营者"}
@@ -104,28 +104,25 @@ end
 -- Rows 3–6 of the gate approach, indexed by zero-based board coordinates.
 local earthRows = {".g......", "g.t.t.tg", ".gt.t...", "..g..g.."}
 local earthTiles = {g = "ground-grass", t = "ground-tracks"}
+local terrainFill = {paving = "677269", ground = "8e8270", water = "3e5957"}
+-- Wind leaves quieter patches between ripples along the main moat.
+local waveOpacity = {.55, .15, .88, .43, .12, .63, .95, .30}
 function Battle:tile(c)
-    local k=rules.terrainAt(c.x,c.y)
-    local x,y=c.px,c.py
-    if k ~= "water" then
-        local tile = k
-        if k == "paving" and ((c.x + 3*c.y) % 7 == 0 or (c.x == 6 and c.y == 2)) then
-            tile = "paving-worn"
-        elseif k == "ground" then
-            local row = earthRows[c.y - 2] or ""
-            tile = earthTiles[row:sub(c.x + 1, c.x + 1)] or k
-        end
-        diamond("fill", x, y, TW + .7, TH + .35, k == "paving" and "677269" or "8e8270")
-        self:blit(tile, x - TW/2 - .35, y - TH/2 - .175, TW + .7, TH + .35)
-        if k == "ground" then diamond("line", x, y, TW, TH, "413428", .40, 1.4) end
-        return
+    local kind = rules.terrainAt(c.x,c.y)
+    local x,y = c.px,c.py
+    local tile = kind
+    if kind == "paving" and ((c.x + 3*c.y) % 7 == 0 or (c.x == 6 and c.y == 2)) then
+        tile = "paving-worn"
+    elseif kind == "ground" then
+        local row = earthRows[c.y - 2] or ""
+        tile = earthTiles[row:sub(c.x + 1, c.x + 1)] or kind
+    elseif kind == "water" and c.y == 6 then
+        tile = "water-shallow"
     end
-    diamond("fill",x,y,TW+1,TH+1,"3c6a60")
-    self:blit(k,x-TW/2-.5,y-TH/2-.25,TW+1,TH+.5,(c.x*3+c.y*7)%5==0)
-    local tint=(c.x*41+c.y*53)%11
-    diamond("fill",x,y,TW,TH,tint>7 and "f7cd76" or "152c2c",tint>7 and .075 or .025+.006*tint)
-    diamond("line",x,y,TW,TH,"2e3023",.64,1.45)
-    line(x-TW/2+.8,y+.2,x,y-TH/2+.5,"ebdda3",1,.22)
+    diamond("fill", x, y, TW + .7, TH + .35, terrainFill[kind])
+    local opacity = tile == "water" and waveOpacity[c.x + 1] or 1
+    self:blit(tile, x - TW/2 - .35, y - TH/2 - .175, TW + .7, TH + .35, false, opacity)
+    if kind == "ground" then diamond("line", x, y, TW, TH, "413428", .40, 1.4) end
 end
 function Battle:side(c)
     local water=rules.terrainAt(c.x,c.y)=="water"
@@ -135,10 +132,12 @@ function Battle:side(c)
             local col=water and (d==1 and "334e49" or "243e3d") or (d==1 and "625b40" or "4e4c38")
             polygon({ax,ay,bx,by,bx,by+27,ax,ay+27},col)
             line(ax,ay+25,bx,by+25,"101b1a",3,.56)
-            for j=0,11 do
-                local r=(c.x*17+c.y*3+j*131)%179/179
-                local tx,ty=ax+(bx-ax)*r,ay+(by-ay)*r+3+((c.x*19+c.y*81+j*113)%213/213)*18
-                line(tx,ty,tx-d*(2+j%8),ty+(2+j%8)/2,"d4c18d",1,.12)
+            if not water then
+                for j=0,11 do
+                    local r=(c.x*17+c.y*3+j*131)%179/179
+                    local tx,ty=ax+(bx-ax)*r,ay+(by-ay)*r+3+((c.x*19+c.y*81+j*113)%213/213)*18
+                    line(tx,ty,tx-d*(2+j%8),ty+(2+j%8)/2,"d4c18d",1,.12)
+                end
             end
         end
     end
