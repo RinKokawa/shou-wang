@@ -6,6 +6,7 @@
 
 ## 开始游戏
 
+- **安卓 / KTR2 独立试玩版**　从 [GitHub Releases](https://github.com/RinKokawa/shou-wang/releases/tag/v0.1.0-android-preview.1) 下载 APK，安装后点石门灯笼图标「守·望」即可玩，不需要 LÖVE 播放器。
 - **LÖVE 11.5**　在仓库根目录运行 `love .`，从手绘标题页进入首关。Windows 也可以把项目文件夹拖到 `love.exe` 上。
 - **浏览器试玩**　下载或克隆仓库后，直接用浏览器打开 [web/index.html](web/index.html)，从布阵开始。页面从本地读取游戏素材，无需构建。
 - **水门移动原型**　运行 `love . --watergate` 进入原有像素标题页和水门关卡。操作与参考图见[水门原型说明](docs/watergate.md)。
@@ -35,7 +36,13 @@ LÖVE 和浏览器共用 [assets/battle/art/](assets/battle/art/)。地块顶面
 
 青石路、夯土地和护城河的透明原图保存在 [artwork/terrain/](artwork/terrain/)，保留了侧壁。运行时使用 128×64 的菱形顶面。素土取自疏草原图中央的裸土区域。河面向内取样以去掉原图边棱，浅水沿朝向主河道的一侧混入深水色。城门、墙、民居、树和角色各有独立 PNG。选框、部署范围和四向威胁箭头在 [assets/battle/markers/](assets/battle/markers/)。
 
+## 项目图标
+
+「青灰石门与琥珀灯笼」的透明原稿保存在 [artwork/icon.png](artwork/icon.png)。LÖVE 桌面窗口与浏览器标签页共用 [assets/icon.png](assets/icon.png)（256×256）。独立 APK 使用这张原稿生成多密度及自适应桌面图标。通过通用 LÖVE 播放器打开 `.love` 时，安卓桌面仍显示播放器图标。
+
 ## 打包与验证
+
+独立 APK 的工具、构建及签名步骤见 [Android 打包说明](docs/android.md)。
 
 在仓库根目录用 PowerShell 打包 LÖVE 的 Lua 文件和运行时素材，`main.lua` 位于压缩包第一层。
 

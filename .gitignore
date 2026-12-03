@@ -5,6 +5,10 @@
 /captures/
 /watchpost.zip
 *.love
+/dist/
+*.jks
+*.keystore
+*.p12
 
 # OS metadata.
 .DS_Store

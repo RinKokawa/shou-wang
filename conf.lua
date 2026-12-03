@@ -2,6 +2,7 @@ function love.conf(t)
     t.version = "11.5"
     t.identity = "watchpost-grid"
     t.window.title = "守·望"
+    t.window.icon = "assets/icon.png"
     t.window.width = 768
     t.window.height = 576
     local android = love._os == "Android"
