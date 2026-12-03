@@ -1,4 +1,5 @@
-local rules = require("rules")
+local rules = require("campaign")
+local preferences = require("preferences")
 local Battle = {}
 Battle.__index = Battle
 
@@ -52,7 +53,10 @@ end
 local function image(path)
     local i=g.newImage(path,{mipmaps=true}); i:setFilter("linear","linear"); i:setMipmapFilter("linear"); return i
 end
-function Battle.new(onTitle)
+function Battle.new(onTitle, resume)
+    if resume then
+        if not rules.resume() then return nil end
+    else rules.reset() end
     local self=setmetatable({images={},fonts={},onTitle=onTitle,axisX=0,axisY=0,axisTime=0},Battle)
     self.images.paper=image("assets/battle/ui/paper.png")
     for _,k in ipairs(art) do self.images[k]=image("assets/battle/art/"..k..".png") end
@@ -67,7 +71,6 @@ function Battle.new(onTitle)
             end
         end
     end
-    rules.reset()
     return self
 end
 function Battle:font(size,serif)
@@ -285,7 +288,7 @@ function Battle:hud(s)
     self:text(role,171,770,18,"mint")
     self:text(roles[kind],152,795,34,"paper",true)
     self:text(skills[kind],153,844,20,"muted")
-    self:text(s.hint,635,767,21,"e2e1d0",false,606,"right")
+    if preferences.hints then self:text(s.hint,635,767,21,"e2e1d0",false,606,"right") end
     self:button("primary",actions[s.phase],"A",1058,818,183,true)
     if s.phase=="move" or s.phase=="act" then self:button("cancel","返回","B",931,822,113) end
     if s.phase=="move" or s.phase=="act" or s.phase=="select" then
@@ -369,6 +372,8 @@ function Battle:gamepadpressed(_,b)
     elseif padActs[b] then self:command(padActs[b]) end
 end
 function Battle:update(dt)
+    rules.update(dt)
+    if not preferences.stick then return end
     local dx,dy=0,0
     for _,j in ipairs(love.joystick.getJoysticks()) do
         if j:isGamepad() then

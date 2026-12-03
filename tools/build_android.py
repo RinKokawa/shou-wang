@@ -80,8 +80,8 @@ def main():
     for name in ('template', 'apktool', 'build-tools', 'keystore'):
         p.add_argument('--' + name, required=True, type=Path)
     p.add_argument('--alias', default='shouwang')
-    p.add_argument('--version', default='0.1.0-preview.1')
-    p.add_argument('--code', default=1, type=int)
+    p.add_argument('--version', default='0.1.0-preview.2')
+    p.add_argument('--code', default=2, type=int)
     a = p.parse_args()
     if not re.fullmatch(r'[0-9][0-9A-Za-z.-]*', a.version) or a.code < 1:
         p.error('Invalid version name or version code')
@@ -108,7 +108,7 @@ def main():
         output = dist / f'shou-wang-{a.version}.apk'
         shutil.copyfile(work / 'signed.apk', output)
         digest = hashlib.sha256(output.read_bytes()).hexdigest()
-        output.with_suffix('.apk.sha256').write_text(f'{digest}  {output.name}\n', encoding='ascii')
+        output.with_suffix('.apk.sha256').write_bytes(f'{digest}  {output.name}\n'.encode('ascii'))
         print(output, digest)
 
 

@@ -6,10 +6,12 @@
 
 ## 开始游戏
 
-- **安卓 / KTR2 独立试玩版**　从 [GitHub Releases](https://github.com/RinKokawa/shou-wang/releases/tag/v0.1.0-android-preview.1) 下载 APK，安装后点石门灯笼图标「守·望」即可玩，不需要 LÖVE 播放器。
+- **安卓 / KTR2 独立试玩版**　从 [GitHub Releases](https://github.com/RinKokawa/shou-wang/releases/tag/v0.1.0-android-preview.2) 下载 APK，安装后点石门灯笼图标「守·望」即可玩，不需要 LÖVE 播放器。
 - **LÖVE 11.5**　在仓库根目录运行 `love .`，从手绘标题页进入首关。Windows 也可以把项目文件夹拖到 `love.exe` 上。
 - **浏览器试玩**　下载或克隆仓库后，直接用浏览器打开 [web/index.html](web/index.html)，从布阵开始。页面从本地读取游戏素材，无需构建。
 - **水门移动原型**　运行 `love . --watergate` 进入原有像素标题页和水门关卡。操作与参考图见[水门原型说明](docs/watergate.md)。
+
+从 preview.2 起，LÖVE 标题页支持 **开始游戏 / 继续游戏 / 设置 / 退出游戏**。上下选项、A 确认、B 返回，也可直接触摸。战局自动保存；重新启动后可恢复回合、光标和未完成的行动。胜负结算后清除续档，开始新局覆盖未结束战局前会再次确认。设置可开关战斗提示及左摇杆移动，退出后保留，十字键始终可用。Windows 可运行 `tests/verify.ps1 -Menu` 做跨进程续档与菜单回归。
 
 首次试玩可以在默认位置连续按三次确认，依次部署藤牌手、原地站定、盾击。第一名来敌的攻击预告随即消失，弓手还有一次行动机会。城门有三点耐久，撑过三个回合或提前击退全部来敌即可获胜。
 

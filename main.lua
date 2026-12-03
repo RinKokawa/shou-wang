@@ -1,10 +1,16 @@
 local scene
+local campaign = require("campaign")
 
 local function openTitle()
-    scene = require("painted_title").new(function()
-        scene = require("battle").new(openTitle)
-    end)
+    campaign.leave()
+    scene = require("painted_title").new(function(resume)
+        local battle = require("battle").new(openTitle, resume)
+        if battle then scene = battle else openTitle() end
+    end, campaign.available())
 end
+
+function love.focus(focused) if not focused then campaign.flush() end end
+function love.quit() campaign.flush() end
 
 function love.load(args)
     for _, flag in ipairs(args or {}) do
@@ -14,6 +20,7 @@ function love.load(args)
         end
     end
 
+    require("preferences").load()
     openTitle()
     require("input").bindUnmapped()
 end

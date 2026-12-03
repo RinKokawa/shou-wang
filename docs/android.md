@@ -24,9 +24,9 @@ python tools/build_android.py `
 ## 设备验证与下载校验
 
 ```powershell
-adb -d install -r dist/shou-wang-0.1.0-preview.1.apk
+adb -d install -r dist/shou-wang-0.1.0-preview.2.apk
 adb -d shell am start -W -n io.github.rinkokawa.shouwang/org.love2d.android.GameActivity
-Get-FileHash dist/shou-wang-0.1.0-preview.1.apk -Algorithm SHA256
+Get-FileHash dist/shou-wang-0.1.0-preview.2.apk -Algorithm SHA256
 ```
 
 将输出与该版本 Release 附带的 `.apk.sha256` 比对。首个预览版已在 KTR2（Android 14，1620×1080）冷启动并进入首关部署画面。
